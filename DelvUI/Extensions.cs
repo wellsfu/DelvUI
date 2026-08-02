@@ -59,6 +59,11 @@ namespace DelvUI
             return initials;
         }
 
+        public static string Initials2(this string str)
+        {
+            return str.Truncated(2);
+        }
+
         public static string Truncated(this string str, int length = 0)
         {
             return length > 0 ? str.Substring(0, Math.Min(str.Length, length)) : str;

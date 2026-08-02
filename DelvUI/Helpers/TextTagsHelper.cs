@@ -52,7 +52,12 @@ namespace DelvUI.Helpers
                 Truncated(length).
                 CheckForUpperCase(),
 
-            ["[name:abbreviate]"] = (actor, name, length, isPlayerName) => 
+            ["[name:initials2]"] = (actor, name, length, isPlayerName) =>
+                ValidateName(actor, name).
+                Initials2().
+                CheckForUpperCase(),
+
+            ["[name:abbreviate]"] = (actor, name, length, isPlayerName) =>
                 ValidateName(actor, name).
                 Abbreviate().
                 CheckForUpperCase(),
@@ -81,6 +86,11 @@ namespace DelvUI.Helpers
                 Initials().
                 Truncated(length).
                 CheckForUpperCase(),
+
+            ["[player_name:initials2]"] = (actor, name, length, isPlayerName) =>
+                ValidatePlayerName(actor, name, isPlayerName).
+                Initials2().
+                CheckForUpperCase(),
             #endregion
 
             #region npc names
@@ -101,6 +111,11 @@ namespace DelvUI.Helpers
             ["[npc_name:initials]"] = (actor, name, length, isPlayerName) =>
                 ValidateNPCName(actor, name, isPlayerName).
                 Initials().
+                CheckForUpperCase(),
+
+            ["[npc_name:initials2]"] = (actor, name, length, isPlayerName) =>
+                ValidateNPCName(actor, name, isPlayerName).
+                Initials2().
                 CheckForUpperCase(),
             #endregion
         };
