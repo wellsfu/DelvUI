@@ -38,6 +38,10 @@ namespace DelvUI.Interface.Party
         public string Name => _partyMember != null ? _partyMember.Name.ToString() : (Character != null ? Character.Name.ToString() : _name);
         public uint Level => _partyMember != null ? _partyMember.Level : (Character != null ? Character.Level : (uint)0);
         public uint JobId => _partyMember != null ? _partyMember.ClassJob.RowId : (Character != null ? Character.ClassJob.RowId : _jobId);
+
+        // matches the number shown next to job icons in the native party list: 1 = [A] (current top
+        // enmity on your target), 2-8 = rank, 0 = no target/not applicable.
+        public byte EnmityRank => PartyManager.Instance?.EnmityRankForIndex(Index) ?? 0;
         public uint HP => _partyMember != null ? _partyMember.CurrentHP : (Character != null ? Character.CurrentHp : (uint)0);
         public uint MaxHP => _partyMember != null ? _partyMember.MaxHP : (Character != null ? Character.MaxHp : (uint)0);
         public uint MP => _partyMember != null ? _partyMember.CurrentMP : JobsHelper.CurrentPrimaryResource(Character);
@@ -164,6 +168,7 @@ namespace DelvUI.Interface.Party
         public string Name { get; private set; }
         public uint Level { get; private set; }
         public uint JobId { get; private set; }
+        public byte EnmityRank { get; private set; }
         public uint HP { get; private set; }
         public uint MaxHP { get; private set; }
         public uint MP { get; private set; }
@@ -186,6 +191,7 @@ namespace DelvUI.Interface.Party
             Order = order + 1;
             Level = (uint)RNG.Next(1, 80);
             JobId = (uint)RNG.Next(19, 41);
+            EnmityRank = (byte)(order + 1);
             MaxHP = (uint)RNG.Next(90000, 150000);
             HP = order == 2 || order == 3 ? 0 : (uint)(MaxHP * RNG.Next(50, 100) / 100f);
             MaxMP = 10000;
@@ -218,6 +224,7 @@ namespace DelvUI.Interface.Party
         public string Name { get; }
         public uint Level { get; }
         public uint JobId { get; }
+        public byte EnmityRank { get; }
         public uint HP { get; }
         public uint MaxHP { get; }
         public uint MP { get; }

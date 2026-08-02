@@ -221,6 +221,7 @@ namespace DelvUI.Helpers
             { "Death Indicator Background Color", "死亡指示背景顏色" },
             { "Change Icon Border When Active", "啟用時改變圖示邊框" },
             { "Enmity Leader Color", "仇恨榜首顏色" },
+            { "Enmity Rank", "仇恨順位" },
             { "Show Muted State", "顯示靜音狀態" },
             { "Show Rested Exp", "顯示歇息經驗值" },
             { "Show Remainin Cooldown", "顯示剩餘冷卻時間" },

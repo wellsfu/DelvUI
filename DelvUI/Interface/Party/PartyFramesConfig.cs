@@ -400,6 +400,14 @@ namespace DelvUI.Interface.Party
 
         [NestedConfig("Who's Talking", 15)]
         public PartyFramesWhosTalkingConfig WhosTalking = new PartyFramesWhosTalkingConfig();
+
+        [NestedConfig("Enmity Rank", 16)]
+        public LabelConfig EnmityRank = new LabelConfig(
+            new Vector2(20, 20),
+            "",
+            DrawAnchor.TopLeft,
+            DrawAnchor.BottomLeft
+        );
     }
 
     [Exportable(false)]

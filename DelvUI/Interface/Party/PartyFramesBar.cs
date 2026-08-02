@@ -29,6 +29,7 @@ namespace DelvUI.Interface.Party
         private LabelHud _statusLabelHud;
         private LabelHud _raiseLabelHud;
         private LabelHud _invulnLabelHud;
+        private LabelHud _enmityRankLabelHud;
         private PrimaryResourceHud _manaBarHud;
         private CastbarHud _castbarHud;
         private StatusEffectsListHud _buffsListHud;
@@ -58,6 +59,7 @@ namespace DelvUI.Interface.Party
             _statusLabelHud = new LabelHud(PlayerStatus.Label);
             _raiseLabelHud = new LabelHud(RaiseTracker.Icon.NumericLabel);
             _invulnLabelHud = new LabelHud(InvulnTracker.Icon.NumericLabel);
+            _enmityRankLabelHud = new LabelHud(EnmityRankLabel);
 
             _manaBarHud = new PrimaryResourceHud(_configs.ManaBar);
             _castbarHud = new CastbarHud(_configs.CastBar);
@@ -410,6 +412,19 @@ namespace DelvUI.Interface.Party
                 }
             }
 
+            // enmity rank (matches the [A]/2-8 number shown on job icons in the native party list)
+            if (EnmityRankLabel.Enabled && Member.EnmityRank > 0)
+            {
+                string rankText = Member.EnmityRank == 1 ? "A" : Member.EnmityRank.ToString();
+
+                drawActions.Add((EnmityRankLabel.StrataLevel, () =>
+                {
+                    EnmityRankLabel.SetText(rankText);
+                    _enmityRankLabelHud.Draw(Position, _configs.HealthBar.Size, character);
+                }
+                ));
+            }
+
             // sign icon
             if (SignIcon.Enabled)
             {
@@ -735,6 +750,7 @@ namespace DelvUI.Interface.Party
         private PartyFramesPlayerStatusConfig PlayerStatus => _configs.Icons.PlayerStatus;
         private PartyFramesReadyCheckStatusConfig ReadyCheckIcon => _configs.Icons.ReadyCheckStatus;
         private PartyFramesWhosTalkingConfig WhosTalkingIcon => _configs.Icons.WhosTalking;
+        private LabelConfig EnmityRankLabel => _configs.Icons.EnmityRank;
         private PartyFramesRaiseTrackerConfig RaiseTracker => _configs.Trackers.Raise;
         private PartyFramesInvulnTrackerConfig InvulnTracker => _configs.Trackers.Invuln;
         private PartyFramesCleanseTrackerConfig CleanseTracker => _configs.Trackers.Cleanse;

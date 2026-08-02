@@ -710,6 +710,24 @@ namespace DelvUI.Interface.Party
             return enmityLevel;
         }
 
+        // 1 = [A] (current highest enmity on your target), 2-8 = rank, 0 = unknown/not applicable.
+        // Mirrors the number shown in the native party list next to each member's job icon.
+        public byte EnmityRankForIndex(int index)
+        {
+            if (index < 0 || index > 7)
+            {
+                return 0;
+            }
+
+            PartyListNumberArray* numberArray = PartyListNumberArray.Instance();
+            if (numberArray == null || index >= numberArray->PartyListCount)
+            {
+                return 0;
+            }
+
+            return (byte)numberArray->PartyMembers[index].EnmityLevel;
+        }
+
         private EnmityLevel EnmityForTrustMemberIndex(int index)
         {
             if (PartyListAddon == null || index < 0 || index > 6)
