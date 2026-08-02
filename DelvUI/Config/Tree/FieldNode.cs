@@ -141,7 +141,7 @@ namespace DelvUI.Config.Tree
             {
                 if (collapsing)
                 {
-                    if (ImGui.CollapsingHeader(ID + "##CollapsingHeader"))
+                    if (ImGui.CollapsingHeader(Loc.T(ID) + "##CollapsingHeader"))
                     {
                         DrawNestIndicator(depth);
                         DrawConfigAttribute(ref changed, _mainField);

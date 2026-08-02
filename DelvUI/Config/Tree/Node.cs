@@ -93,8 +93,8 @@ namespace DelvUI.Config.Tree
                 return false;
             }
 
-            string[] lines = new string[] { "Are you sure you want to reset \"" + _nodeToResetName + "\"?" };
-            var (didReset, didClose) = ImGuiHelper.DrawConfirmationModal("Reset?", lines);
+            string[] lines = new string[] { "確定要重置「" + _nodeToResetName + "」嗎？" };
+            var (didReset, didClose) = ImGuiHelper.DrawConfirmationModal(Loc.T("Reset?"), lines);
 
             if (didReset)
             {

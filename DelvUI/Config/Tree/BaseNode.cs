@@ -215,7 +215,7 @@ namespace DelvUI.Config.Tree
 
                         foreach (SectionNode selectionNode in _nodes)
                         {
-                            if (ImGui.Selectable(selectionNode.Name, selectionNode.Selected))
+                            if (ImGui.Selectable(Loc.T(selectionNode.Name), selectionNode.Selected))
                             {
                                 selectionNode.Selected = true;
                                 SelectedOptionName = selectionNode.Name;
@@ -226,7 +226,7 @@ namespace DelvUI.Config.Tree
                                 }
                             }
 
-                            DrawExportResetContextMenu(selectionNode, selectionNode.Name);
+                            DrawExportResetContextMenu(selectionNode, Loc.T(selectionNode.Name));
                         }
 
                         // changelog button
@@ -240,7 +240,7 @@ namespace DelvUI.Config.Tree
                         }
                         ImGui.PopStyleColor();
                         ImGui.PopFont();
-                        ImGuiHelper.SetTooltip("Changelog");
+                        ImGuiHelper.SetTooltip(Loc.T("Changelog"));
 
                         // discord button
                         ImGui.PushFont(UiBuilder.IconFont);
@@ -266,7 +266,7 @@ namespace DelvUI.Config.Tree
                         }
                         ImGui.PopStyleColor(2);
                         ImGui.PopFont();
-                        ImGuiHelper.SetTooltip("Tip the developer at ko-fi.com");
+                        ImGuiHelper.SetTooltip(Loc.T("Tip the developer at ko-fi.com"));
                     }
 
                     ImGui.EndChild();
@@ -302,7 +302,7 @@ namespace DelvUI.Config.Tree
             }
             ImGui.PopStyleColor();
             ImGui.PopFont();
-            ImGuiHelper.SetTooltip("Close");
+            ImGuiHelper.SetTooltip(Loc.T("Close"));
 
             // unlock button
             ImGui.PushFont(UiBuilder.IconFont);
@@ -315,7 +315,7 @@ namespace DelvUI.Config.Tree
             }
             ImGui.PopStyleColor();
             ImGui.PopFont();
-            ImGuiHelper.SetTooltip("Unlock HUD");
+            ImGuiHelper.SetTooltip(Loc.T("Unlock HUD"));
 
             // hide button
             ImGui.PushFont(UiBuilder.IconFont);
@@ -328,7 +328,7 @@ namespace DelvUI.Config.Tree
             }
             ImGui.PopStyleColor();
             ImGui.PopFont();
-            ImGuiHelper.SetTooltip(ConfigurationManager.Instance.ShowHUD ? "Hide HUD" : "Show HUD");
+            ImGuiHelper.SetTooltip(ConfigurationManager.Instance.ShowHUD ? Loc.T("Hide HUD") : Loc.T("Show HUD"));
 
             PopStyles(popColors);
 

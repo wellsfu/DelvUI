@@ -40,7 +40,7 @@ namespace DelvUI.Interface.GeneralElements
         [JsonIgnore] public string ValidatedFontsPath => ValidatePath(FontsPath);
 
         public SortedList<string, FontData> Fonts = new SortedList<string, FontData>();
-        public bool SupportChineseCharacters = false;
+        public bool SupportChineseCharacters = true;
         public bool SupportKoreanCharacters = false;
         public bool SupportCyrillicCharacters = false;
         [JsonIgnore] public readonly Dictionary<string, string> GameFontMap = new Dictionary<string, string>()
@@ -216,12 +216,12 @@ namespace DelvUI.Interface.GeneralElements
                 if (_fonts.Length == 0)
                 {
                     ImGuiHelper.Tab();
-                    ImGui.Text("Default font not found in \"%appdata%/Roaming/XIVLauncher/InstalledPlugins/DelvUI/Media/Fonts/Expressway.ttf\"");
+                    ImGui.Text("找不到預設字型 \"%appdata%/Roaming/XIVLauncher/InstalledPlugins/DelvUI/Media/Fonts/Expressway.ttf\"");
                     return false;
                 }
 
                 ImGuiHelper.NewLineAndTab();
-                if (ImGui.InputText("Path", ref FontsPath, 200, ImGuiInputTextFlags.EnterReturnsTrue))
+                if (ImGui.InputText(Loc.T("Path"), ref FontsPath, 200, ImGuiInputTextFlags.EnterReturnsTrue))
                 {
                     changed = true;
                     ReloadFonts();
@@ -236,7 +236,7 @@ namespace DelvUI.Interface.GeneralElements
                 ImGui.PopFont();
 
                 ImGuiHelper.Tab();
-                ImGui.Combo("Font ##font", ref _inputFont, _fonts, 10);
+                ImGui.Combo(Loc.T("Font") + " ##font", ref _inputFont, _fonts, 10);
 
                 ImGui.SameLine();
                 ImGui.PushFont(UiBuilder.IconFont);
@@ -247,7 +247,7 @@ namespace DelvUI.Interface.GeneralElements
                 ImGui.PopFont();
 
                 ImGuiHelper.Tab();
-                ImGui.Combo("Size  ##size", ref _inputSize, _sizes, 10);
+                ImGui.Combo(Loc.T("Size") + "  ##size", ref _inputSize, _sizes, 10);
 
                 ImGui.SameLine();
                 ImGui.PushFont(UiBuilder.IconFont);
@@ -260,9 +260,9 @@ namespace DelvUI.Interface.GeneralElements
                 ImGuiHelper.NewLineAndTab();
                 if (ImGui.BeginTable("table", 3, flags, new Vector2(326, 300)))
                 {
-                    ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch, 0, 0);
-                    ImGui.TableSetupColumn("Size", ImGuiTableColumnFlags.WidthFixed, 0, 1);
-                    ImGui.TableSetupColumn("Actions", ImGuiTableColumnFlags.WidthFixed, 0, 2);
+                    ImGui.TableSetupColumn(Loc.T("Name"), ImGuiTableColumnFlags.WidthStretch, 0, 0);
+                    ImGui.TableSetupColumn(Loc.T("Size"), ImGuiTableColumnFlags.WidthFixed, 0, 1);
+                    ImGui.TableSetupColumn(Loc.T("Actions"), ImGuiTableColumnFlags.WidthFixed, 0, 2);
 
                     ImGui.TableSetupScrollFreeze(0, 1);
                     ImGui.TableHeadersRow();
@@ -319,21 +319,21 @@ namespace DelvUI.Interface.GeneralElements
                 }
 
                 ImGuiHelper.NewLineAndTab();
-                if (ImGui.Checkbox("Support Chinese", ref SupportChineseCharacters))
+                if (ImGui.Checkbox(Loc.T("Support Chinese"), ref SupportChineseCharacters))
                 {
                     changed = true;
                     FontsManager.Instance.BuildFonts();
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Checkbox("Support Korean", ref SupportKoreanCharacters))
+                if (ImGui.Checkbox(Loc.T("Support Korean"), ref SupportKoreanCharacters))
                 {
                     changed = true;
                     FontsManager.Instance.BuildFonts();
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Checkbox("Support Cyrillic", ref SupportCyrillicCharacters))
+                if (ImGui.Checkbox(Loc.T("Support Cyrillic"), ref SupportCyrillicCharacters))
                 {
                     changed = true;
                     FontsManager.Instance.BuildFonts();
@@ -343,8 +343,8 @@ namespace DelvUI.Interface.GeneralElements
             // apply confirmation
             if (_applyingIndex >= 0)
             {
-                string[] lines = new string[] { "Are you sure you want to apply this font", "to all labels using a font with the same size?" };
-                var (didConfirm, didClose) = ImGuiHelper.DrawConfirmationModal("Apply to all labels?", lines);
+                string[] lines = new string[] { "確定要將此字型套用至", "所有使用相同大小字型的標籤嗎？" };
+                var (didConfirm, didClose) = ImGuiHelper.DrawConfirmationModal("套用至所有標籤？", lines);
 
                 if (didConfirm)
                 {
@@ -374,8 +374,8 @@ namespace DelvUI.Interface.GeneralElements
             // delete confirmation
             if (_removingIndex >= 0)
             {
-                string[] lines = new string[] { "Are you sure you want to remove this font?" };
-                var (didConfirm, didClose) = ImGuiHelper.DrawConfirmationModal("Remove custom font?", lines);
+                string[] lines = new string[] { "確定要移除這個自訂字型嗎？" };
+                var (didConfirm, didClose) = ImGuiHelper.DrawConfirmationModal("移除自訂字型？", lines);
 
                 if (didConfirm)
                 {

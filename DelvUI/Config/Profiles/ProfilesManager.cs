@@ -682,13 +682,13 @@ namespace DelvUI.Config.Profiles
                 if (Profiles.Count == 0)
                 {
                     ImGuiHelper.Tab();
-                    ImGui.Text("Profiles not found in \"%appdata%/Roaming/XIVLauncher/pluginConfigs/DelvUI/Profiles/\"");
+                    ImGui.Text("找不到設定檔 \"%appdata%/Roaming/XIVLauncher/pluginConfigs/DelvUI/Profiles/\"");
                     return false;
                 }
 
                 ImGui.PushItemWidth(408);
                 ImGuiHelper.NewLineAndTab();
-                if (ImGui.Combo("Active Profile", ref _selectedProfileIndex, profiles, 10))
+                if (ImGui.Combo("使用中的設定檔", ref _selectedProfileIndex, profiles, 10))
                 {
                     string newProfileName = profiles[_selectedProfileIndex];
 
@@ -706,7 +706,7 @@ namespace DelvUI.Config.Profiles
                     _resetingProfileName = _currentProfileName;
                 }
                 ImGui.PopFont();
-                ImGuiHelper.SetTooltip("Reset");
+                ImGuiHelper.SetTooltip("重置");
 
                 if (_currentProfileName != DefaultProfileName)
                 {
@@ -718,7 +718,7 @@ namespace DelvUI.Config.Profiles
                         _renamingProfileName = _currentProfileName;
                     }
                     ImGui.PopFont();
-                    ImGuiHelper.SetTooltip("Rename");
+                    ImGuiHelper.SetTooltip("重新命名");
 
                     // delete
                     ImGui.SameLine();
@@ -728,13 +728,13 @@ namespace DelvUI.Config.Profiles
                         _deletingProfileName = _currentProfileName;
                     }
                     ImGui.PopFont();
-                    ImGuiHelper.SetTooltip("Delete");
+                    ImGuiHelper.SetTooltip("刪除");
                 }
 
                 // export to string
                 ImGuiHelper.Tab();
                 ImGui.SameLine();
-                if (ImGui.Button("Export to Clipboard", new Vector2(200, 0)))
+                if (ImGui.Button("匯出至剪貼簿", new Vector2(200, 0)))
                 {
                     string? exportString = ConfigurationManager.Instance.ExportCurrentConfigs();
                     if (exportString != null)
@@ -747,12 +747,12 @@ namespace DelvUI.Config.Profiles
                 // export success popup
                 if (ImGui.BeginPopup("export_succes_popup"))
                 {
-                    ImGui.Text("Profile export string copied to clipboard!");
+                    ImGui.Text("設定檔匯出字串已複製到剪貼簿！");
                     ImGui.EndPopup();
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Button("Export to File", new Vector2(200, 0)))
+                if (ImGui.Button("匯出至檔案", new Vector2(200, 0)))
                 {
                     ExportToFile(_currentProfileName);
                 }
@@ -765,18 +765,18 @@ namespace DelvUI.Config.Profiles
 
                 ImGuiHelper.DrawSeparator(1, 1);
                 ImGuiHelper.Tab();
-                ImGui.Text("Create a new profile:");
+                ImGui.Text("建立新的設定檔：");
 
                 ImGuiHelper.Tab();
                 ImGui.PushItemWidth(408);
-                ImGui.InputText("Profile Name", ref _newProfileName, 200);
+                ImGui.InputText("設定檔名稱", ref _newProfileName, 200);
 
                 ImGuiHelper.Tab();
                 ImGui.PushItemWidth(200);
                 ImGui.Combo("", ref _copyFromIndex, profiles, 10);
 
                 ImGui.SameLine();
-                if (ImGui.Button("Copy", new Vector2(200, 0)))
+                if (ImGui.Button("複製", new Vector2(200, 0)))
                 {
                     _newProfileName = _newProfileName.Trim();
                     if (_newProfileName.Length == 0)
@@ -796,7 +796,7 @@ namespace DelvUI.Config.Profiles
                 }
 
                 ImGuiHelper.NewLineAndTab();
-                if (ImGui.Button("Import From Clipboard", new Vector2(200, 0)))
+                if (ImGui.Button("從剪貼簿匯入", new Vector2(200, 0)))
                 {
                     _newProfileName = _newProfileName.Trim();
                     if (_newProfileName.Length == 0)
@@ -815,7 +815,7 @@ namespace DelvUI.Config.Profiles
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Button("Import From File", new Vector2(200, 0)))
+                if (ImGui.Button("從檔案匯入", new Vector2(200, 0)))
                 {
                     _newProfileName = _newProfileName.Trim();
                     if (_newProfileName.Length == 0)
@@ -831,7 +831,7 @@ namespace DelvUI.Config.Profiles
                 // no name popup
                 if (ImGui.BeginPopup("import_error_popup"))
                 {
-                    ImGui.Text("Please type a name for the new profile!");
+                    ImGui.Text("請輸入新設定檔的名稱！");
                     ImGui.EndPopup();
                 }
             }
@@ -850,8 +850,8 @@ namespace DelvUI.Config.Profiles
             // delete confirmation
             if (_deletingProfileName != null)
             {
-                string[] lines = new string[] { "Are you sure you want to delete the profile:", "  - " + _deletingProfileName };
-                var (didConfirm, didClose) = ImGuiHelper.DrawConfirmationModal("Delete?", lines);
+                string[] lines = new string[] { "確定要刪除以下設定檔：", "  - " + _deletingProfileName };
+                var (didConfirm, didClose) = ImGuiHelper.DrawConfirmationModal("刪除？", lines);
 
                 if (didConfirm)
                 {
@@ -868,8 +868,8 @@ namespace DelvUI.Config.Profiles
             // reset confirmation
             if (_resetingProfileName != null)
             {
-                string[] lines = new string[] { "Are you sure you want to reset the profile:", "  - " + _resetingProfileName };
-                var (didConfirm, didClose) = ImGuiHelper.DrawConfirmationModal("Reset?", lines);
+                string[] lines = new string[] { "確定要重置以下設定檔：", "  - " + _resetingProfileName };
+                var (didConfirm, didClose) = ImGuiHelper.DrawConfirmationModal("重置？", lines);
 
                 if (didConfirm)
                 {
@@ -888,7 +888,7 @@ namespace DelvUI.Config.Profiles
             // rename modal
             if (_renamingProfileName != null)
             {
-                var (didConfirm, didClose) = ImGuiHelper.DrawInputModal("Rename", "Type a new name for the profile:", ref _renamingProfileName);
+                var (didConfirm, didClose) = ImGuiHelper.DrawInputModal("重新命名", "輸入設定檔的新名稱：", ref _renamingProfileName);
 
                 if (didConfirm)
                 {
@@ -912,7 +912,7 @@ namespace DelvUI.Config.Profiles
         {
             Profile profile = CurrentProfile();
 
-            changed |= ImGui.Checkbox("Auto-Switch For Specific Jobs", ref profile.AutoSwitchEnabled);
+            changed |= ImGui.Checkbox("依職業自動切換", ref profile.AutoSwitchEnabled);
 
             if (!profile.AutoSwitchEnabled)
             {
@@ -935,7 +935,7 @@ namespace DelvUI.Config.Profiles
                 string roleName = JobsHelper.RoleNames[role];
 
                 ImGui.SetCursorPos(cursorPos);
-                if (ImGui.Checkbox(roleName, ref roleValue))
+                if (ImGui.Checkbox(Loc.T(roleName), ref roleValue))
                 {
                     data.SetRoleEnabled(role, roleValue);
                     changed = true;
@@ -972,7 +972,7 @@ namespace DelvUI.Config.Profiles
         {
             Profile profile = CurrentProfile();
 
-            changed |= ImGui.Checkbox("Attach HUD Layout to this profile", ref profile.AttachHudEnabled);
+            changed |= ImGui.Checkbox("將 HUD 版面附加至此設定檔", ref profile.AttachHudEnabled);
 
             if (!profile.AttachHudEnabled)
             {
@@ -988,7 +988,7 @@ namespace DelvUI.Config.Profiles
             {
                 ImGui.SameLine();
                 bool hudLayoutEnabled = hudLayout == i;
-                if (ImGui.Checkbox("Hud Layout " + i, ref hudLayoutEnabled))
+                if (ImGui.Checkbox("HUD 版面 " + i, ref hudLayoutEnabled))
                 {
                     profile.HudLayout = i;
                     changed = true;
