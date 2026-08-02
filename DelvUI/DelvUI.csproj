@@ -36,6 +36,14 @@
 		<Deterministic>true</Deterministic>
 	</PropertyGroup>
 
+	<!-- Dev plugin output location: Debug builds drop straight into Dalamud's devPlugins folder so the game loads them directly -->
+	<PropertyGroup>
+		<DalamudDevPlugins>$(APPDATA)\FFXIVSimpleLauncher\Dalamud\Config\devPlugins\DelvUI\</DalamudDevPlugins>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)'=='Debug'">
+		<OutputPath>$(DalamudDevPlugins)</OutputPath>
+	</PropertyGroup>
+
 	<!-- Dalamud Configuration -->
 	<PropertyGroup>
 		<!-- Distribution version for GitHub CI. 'release' is currently .NET 5 -->

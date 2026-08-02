@@ -185,7 +185,7 @@ namespace DelvUI.Interface.Jobs
 
             if(Config.BloodWeaponBar.FillDirection is BarDirection.Left or BarDirection.Up)
             {
-                chunks = chunks.Reverse().ToArray();
+                chunks = Enumerable.Reverse(chunks).ToArray();
             }
 
             Config.BloodWeaponBar.Label.SetValue(duration);
@@ -216,7 +216,7 @@ namespace DelvUI.Interface.Jobs
             
             if(Config.DeliriumBar.FillDirection is BarDirection.Left or BarDirection.Up)
             {
-                chunks = chunks.Reverse().ToArray();
+                chunks = Enumerable.Reverse(chunks).ToArray();
             }
 
             Config.DeliriumBar.Label.SetValue(deliriumDuration);
