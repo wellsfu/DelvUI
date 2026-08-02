@@ -123,6 +123,14 @@ namespace DelvUI.Interface.Party
             ReadyCheckStatus = readyCheckStatus;
             IsPartyLeader = isPartyLeader;
 
+            // apply this first: a party member with no locally-spawned game object (e.g. they're in a
+            // different zone/instance) still has a known job from the party list, and shouldn't get
+            // stuck showing no job icon/color just because ObjectId/Character lookup below fails.
+            if (jobId > 0)
+            {
+                _jobId = jobId;
+            }
+
             if (ObjectId == 0)
             {
                 Character = null;
@@ -132,11 +140,7 @@ namespace DelvUI.Interface.Party
             var gameObject = Plugin.ObjectTable.SearchById(ObjectId);
             Character = gameObject is ICharacter ? (ICharacter)gameObject : null;
 
-            if (jobId > 0)
-            {
-                _jobId = jobId;
-            } 
-            else if (Character != null)
+            if (jobId == 0 && Character != null)
             {
                 _jobId = Character.ClassJob.RowId;
             }

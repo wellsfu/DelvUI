@@ -538,7 +538,15 @@ namespace DelvUI.Interface.Party
                 if (softUpdate)
                 {
                     IPartyFramesMember groupMember = _groupMembers.ElementAt(i);
-                    groupMember.Update(enmity, status, readyCheckStatus, isLeader);
+
+                    // resolve job from the (zone-independent) party list every update, not just on creation,
+                    // so members currently in a different zone/instance still show their job icon/color.
+                    var softMember = GetDalamudPartyMember(data.Name);
+                    uint softJobId = softMember.HasValue && softMember.Value.Item1 is DalamudPartyMember softDalamudPartyMember
+                        ? softDalamudPartyMember.ClassJob.RowId
+                        : 0;
+
+                    groupMember.Update(enmity, status, readyCheckStatus, isLeader, softJobId);
                 }
                 else
                 {
